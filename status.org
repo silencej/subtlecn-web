@@ -1,0 +1,28 @@
+#+title: Project Status
+#+date: [2026-12-01]
+
+* Current Goal
+
+- Build and prepare the Astro website for deployment in mainland China with a mobile-first responsive UI.
+
+* Progress
+
+- Built the Astro static site at the repository root, separate from the UI reference in =design/=.
+- Confirmed that =npm run build= generates nine static HTML pages and their assets in =dist/=.
+- Wrote the deployment guide in [[file:docs/build-and-deploy.org][Build and Deploy the Subtle Medical Website]].
+- Added Make targets for development, smoke tests, building, and guarded OSS deployment.
+- Configured =make dev= to serve Astro on =0.0.0.0:40001= with a strict port check.
+- Reworked the shared stylesheet so mobile layouts are the base and larger layouts use minimum-width breakpoints.
+- =make test= passes after the responsive stylesheet changes.
+
+* Pending Decisions
+
+- Choose the production domain and confirm its ICP filing status.
+- Choose the OSS region and decide whether to enable CDN at initial launch.
+- Replace and review the remaining placeholder content and decide how the contact form should submit messages.
+
+* Next Steps
+
+- Finalize site content and the form destination.
+- Create and configure the OSS bucket and custom domain.
+- Upload =dist/=, enable HTTPS, and verify the site before public release.

@@ -1,0 +1,35 @@
+---
+interface Props {
+  activePage: string;
+}
+
+const { activePage } = Astro.props;
+const links = [
+  ["index.html", "首页", "home"],
+  ["about.html", "关于我们", "about"],
+  ["products.html", "产品介绍", "products"],
+  ["research.html", "科研与技术", "research"],
+  ["news.html", "新闻中心", "news"],
+] as const;
+const current = activePage.startsWith("product") ? "products"
+  : activePage.startsWith("research") ? "research"
+  : activePage.startsWith("news") ? "news"
+  : activePage;
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/index.html" aria-label="深知透医首页">
+      <img src="/assets/brand-wordmark.png" alt="深知透医" width="255" height="70" />
+    </a>
+    <button class="menu-toggle" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="primary-navigation">
+      <i class="ph ph-list" aria-hidden="true"></i>
+    </button>
+    <nav class="primary-nav" id="primary-navigation" aria-label="主导航">
+      {links.map(([href, label, key]) => (
+        <a href={`/${href}`} aria-current={current === key ? "page" : undefined}>{label}</a>
+      ))}
+      <a class="nav-contact" href="/contact.html">联系我们 <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+    </nav>
+  </div>
+</header>

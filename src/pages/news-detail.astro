@@ -1,0 +1,16 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+
+const title = "文章详情 | 深知透医";
+const page = "news-detail";
+const description = "摘要与来源待核实。";
+---
+
+<SiteLayout title={title} page={page} description={description}>
+  <main>
+    <article class="container article-layout">
+        <div><a class="card-link" href="news.html"><i class="ph ph-arrow-left" aria-hidden="true"></i> 返回新闻中心</a><div class="card-meta" style="margin-top:28px"><span>NEWSROOM</span><span>发布日期待补充</span><span>作者待补充</span></div><h1 data-story-title>新闻详情模板</h1><p class="lead">摘要与来源待核实。</p><div class="article-body"><p>这里用于呈现新闻正文。请使用经确认的公司信息、授权图片和准确的发布日期。</p><h2>文章内容</h2><p>正式发布前替换为经审核的正文，并注明引用、采访或活动来源。</p><p class="review-note">当前为文章详情模板，不代表已发生的公司或行业事件。</p></div></div>
+        <aside><span class="eyebrow">MORE NEWS</span><h2>更多新闻</h2><p class="muted">相关内容待发布。</p><a class="card-link" href="news.html">浏览全部新闻 <i class="ph ph-arrow-right" aria-hidden="true"></i></a></aside>
+      </article>
+  </main>
+</SiteLayout>

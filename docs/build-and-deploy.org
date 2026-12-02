@@ -1,0 +1,141 @@
+#+title: Build and Deploy the Subtle Medical Website
+#+date: [2026-12-01]
+
+* Overview
+
+The website is an Astro static site built for object storage hosting.
+
+The design-only reference remains in =design/= and the deployable application source is at the repository root.
+
+Astro writes the production site to =dist/= with =index.html=, the existing =.html= routes, and their assets.
+
+* Prerequisites
+
+- Install Node.js 22.23.4 or later from a supported LTS release, plus npm.
+- Use a registered domain and an Alibaba Cloud account with access to OSS.
+- For a bucket in a mainland China region, complete the required ICP filing for the custom domain before launch.
+- For Alibaba Cloud CDN acceleration in mainland China or globally, the accelerated domain must have an ICP filing.
+- Decide whether to serve directly from OSS first or enable CDN as part of launch.
+- Review the launch content before publishing because some company, research, product, and regulatory details are still marked for verification.
+- The contact form is a front-end demonstration and does not send messages to a service.
+
+Astro's project structure uses =src/= for application source and =public/= for static assets copied to the build output.
+
+See [[https://docs.astro.build/en/basics/project-structure/][Astro project structure]] and [[https://docs.astro.build/en/reference/configuration-reference/][Astro configuration reference]].
+
+* Build Locally
+
+Run these commands from the repository root.
+
+#+begin_src sh
+npm ci
+make dev
+#+end_src
+
+Use =make test= to build the site and run static-output smoke tests.
+
+Use =make build= to create a production build without running the smoke tests.
+
+The development server binds to =0.0.0.0:40001= and exits if that port is already in use.
+
+Open =http://localhost:40001= in a browser on the same machine.
+
+The generated files are in =dist/=.
+
+The current build uses Astro's =file= format, which generates =about.html=, =products.html=, and the other existing page routes.
+
+Do not upload the =dist/= directory as a nested folder.
+
+Upload the contents of =dist/= to the root of the OSS bucket so that =index.html= is at the bucket root.
+
+* Deploy to OSS
+
+** Create and Configure the Bucket
+
+- Create a dedicated OSS bucket in a mainland China region chosen for the site's audience.
+- In the bucket console, open *Data Management → Static Page* and set the default homepage to =index.html=.
+- The current build does not include a custom 404 page, so do not configure an error page that points to a missing object.
+- Static website hosting requires publicly readable website objects when serving directly from OSS.
+- Use this bucket only for public site files because public-read access allows visitors to download any object in it.
+- If using CDN with a private bucket, configure CDN private-bucket origin access and the required homepage handling before publishing.
+
+Alibaba's [[https://www.alibabacloud.com/help/en/oss/user-guide/hosting-static-websites][static website hosting guide]] documents the homepage, error page, upload, and access settings.
+
+** Upload the Build
+
+Install and configure the official OSS command-line tool with a least-privilege account, or upload the files through the OSS console.
+
+Keep credentials out of the repository and shell history.
+
+Run this command from the repository root after configuring =ossutil= and setting the bucket name.
+
+#+begin_src sh
+OSS_BUCKET=your-bucket-name make deploy
+#+end_src
+
+The trailing slash on the destination means the build contents are uploaded to the bucket root.
+
+This command does not remove old objects that are absent from the new build.
+
+Avoid adding =--delete= unless you have confirmed the destination bucket contains only this site's files and you intend to remove stale objects.
+
+See [[https://www.alibabacloud.com/help/en/oss/developer-reference/synchronize-local-files-to-oss][Alibaba Cloud's ossutil sync guide]].
+
+** Bind the Domain and Enable HTTPS
+
+- Bind a custom domain to the OSS bucket.
+- Add the DNS CNAME record requested by Alibaba Cloud.
+- Complete ICP filing for the domain when the bucket is in mainland China.
+- Configure a valid TLS certificate for the custom domain in OSS.
+
+An OSS bucket endpoint may download HTML files instead of rendering them in a browser, so use the custom domain for the public website.
+
+See [[https://www.alibabacloud.com/help/en/oss/user-guide/access-buckets-via-custom-domain-names][mapping a custom domain to OSS]] and [[https://www.alibabacloud.com/help/en/oss/user-guide/access-oss-by-https-protocol][enabling HTTPS for OSS]].
+
+* Add Alibaba Cloud CDN
+
+CDN is optional for the first deployment and can be added after the OSS site works through its custom domain.
+
+- Add the site's domain in the CDN console and select the OSS bucket as the origin.
+- For mainland China or global acceleration, verify that the accelerated domain has a valid ICP filing.
+- Point the domain's DNS CNAME record to the CDN address assigned by Alibaba Cloud.
+- Configure the TLS certificate in the CDN console for CDN-served HTTPS.
+- Set a short or disabled cache duration for HTML pages and longer caching for versioned assets.
+- Purge CDN cache after uploading a new build so visitors do not receive stale HTML.
+- Consider private-bucket origin access so the origin bucket is not publicly readable.
+
+Private-bucket CDN origin access can conflict with OSS's default homepage behavior for requests to =/=.
+
+If using a private bucket, follow Alibaba's current instructions for rewriting the root request to =/index.html= and test this behavior before switching DNS.
+
+See [[https://www.alibabacloud.com/help/en/oss/user-guide/cdn-acceleration][accelerating OSS with CDN]] and [[https://www.alibabacloud.com/help/en/cdn/add-a-domain-name][adding an accelerated domain]].
+
+CDN traffic and OSS origin traffic may both incur charges, so review current pricing before enabling acceleration.
+
+* Verify the Release
+
+- Open the homepage at the custom HTTPS domain.
+- Open each page directly: =about.html=, =products.html=, =product-detail.html=, =research.html=, =research-detail.html=, =news.html=, =news-detail.html=, and =contact.html=.
+- Test page links, product query parameters, news titles, research filters, and the mobile navigation.
+- Confirm images and the generated =_astro/= stylesheet load successfully.
+- Confirm the contact form's demo-only behavior is acceptable or connect it to a real submission service before launch.
+- Check an unknown URL and configure a real 404 page if the host needs one.
+- After enabling CDN, verify the release after cache refresh and test again from a mainland network.
+
+* Update Procedure
+
+Make and review the source changes, then run the build commands again.
+
+Upload the new contents of =dist/= to the same bucket.
+
+Refresh the CDN cache for the updated site after upload.
+
+Retain a previous build or enable OSS versioning if a rollback path is required.
+
+* Deployment References
+
+- [[https://docs.astro.build/en/basics/project-structure/][Astro project structure]].
+- [[https://docs.astro.build/en/reference/configuration-reference/][Astro build configuration]].
+- [[https://www.alibabacloud.com/help/en/oss/user-guide/hosting-static-websites][OSS static website hosting]].
+- [[https://www.alibabacloud.com/help/en/oss/user-guide/cdn-acceleration][OSS with Alibaba Cloud CDN]].
+- [[https://www.alibabacloud.com/help/en/icp-filing/basic-icp-service/product-overview/use-alibaba-cloud-cdn][ICP filing requirements for Alibaba Cloud CDN]].
