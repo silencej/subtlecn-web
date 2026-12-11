@@ -9,8 +9,14 @@
 
 - Built the Astro static site at the repository root, separate from the UI reference in =design/=.
 - Confirmed that =npm run build= generates nine static HTML pages and their assets in =dist/=.
-- Wrote the deployment guide in [[file:docs/build-and-deploy.org][Build and Deploy the Subtle Medical Website]].
+- Wrote the deployment guide in [[file:docs/ops.org][Build and Deploy the Subtle Medical Website]].
 - Added Make targets for development, smoke tests, building, and guarded OSS deployment.
+- Identified =stali1= as the current Certbot host and documented the Rust CDN certificate hook setup in [[file:docs/ops.org][the operations guide]].
+- Added an SSH-based Make target that builds the hook locally, checks compatibility with =stali1=, rsyncs the artifacts, and installs them there.
+- Built locally and installed the Certbot binary and deploy hook on =stali1=; no CDN API upload was performed.
+- Rebuilt the site with the ICP and police filing details from =docs/information.org= and uploaded all 14 generated objects to OSS.
+- Updated =make deploy= to pass ossutil's =--force= flag so existing bucket objects are overwritten without interactive prompts.
+- Added a Rust =--refresh-cache= API mode, installed the updated binary on =stali1=, and wired =make deploy= to force-refresh the CDN cache after OSS upload.
 - Configured =make dev= to serve Astro on =0.0.0.0:40001= with a strict port check.
 - Reworked the shared stylesheet so mobile layouts are the base and larger layouts use minimum-width breakpoints.
 - =make test= passes after the responsive stylesheet changes.
@@ -25,4 +31,6 @@
 
 - Finalize site content and the form destination.
 - Create and configure the OSS bucket and custom domain.
+- Refresh the CDN cache for =https://subtlemedical.cn/= so the updated footer is served immediately; current edge responses still show the older cached HTML.
+- Confirm the CDN RAM credentials file on =stali1= is configured with root-only permissions and run the hook's =--dry-run= validation.
 - Upload =dist/=, enable HTTPS, and verify the site before public release.

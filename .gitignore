@@ -2,3 +2,5 @@
 /design/dist/
 /.astro/
 /dist/
+/bin
+/tools/certbot-cdn-sync/target/
