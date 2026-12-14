@@ -8,11 +8,14 @@ interface Props {
   product: "SupMR" | "SupPET" | "SupCT";
   modality: string;
   summary: string;
-  detail: string;
+  benefitsTitle: string;
+  highlights: string[];
+  benefit: string;
+  scopeNote: string;
   cases: DemoCase[];
 }
 
-const { title, page, product, modality, summary, detail, cases } = Astro.props;
+const { title, page, product, modality, summary, benefitsTitle, highlights, benefit, scopeNote, cases } = Astro.props;
 const anatomyOptions = [...new Map(cases.map((item) => [item.anatomyKey, item.anatomy])).entries()];
 const scannerOptions = [...new Map(cases.map((item) => [item.scannerKey, item.scanner])).entries()];
 const goalOptions = [...new Map(cases.map((item) => [item.goalKey, item.goal])).entries()];
@@ -33,8 +36,12 @@ const pageDescription = `${product} ${modality} 影像示例与产品信息。`;
 
     <section class="section section--compact product-showcase-details">
       <div class="container showcase-details-inner">
-        <div><span class="eyebrow">ABOUT {product.toUpperCase()}</span><h2>{summary}</h2></div>
-        <p>{detail}</p>
+        <div><span class="eyebrow">FEATURES & BENEFITS</span><h2>{benefitsTitle}</h2></div>
+        <div>
+          <ul class="product-feature-list">{highlights.map((highlight) => <li><i class="ph ph-check" aria-hidden="true"></i>{highlight}</li>)}</ul>
+          <p>{benefit}</p>
+          <p class="review-note">{scopeNote}</p>
+        </div>
       </div>
     </section>
 
