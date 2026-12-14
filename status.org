@@ -38,6 +38,7 @@
 - Updated the website contact channels to sales@subtlemedical.cn, hiring@subtlemedical.cn, and support@subtlemedical.cn.
 - Replaced About-page development-history placeholders with the Shanghai and Changsha company founding milestones and first-registration milestones for SupMR, SupPET, SupCT, SupIR, and SupECT Engine.
 - Removed all medical-device certificate numbers from customer-facing website copy while keeping product registration dates and descriptions.
+- Ignored the entire local =resources/= directory and PDF files, and removed previously tracked registration-certificate PDFs from Git without deleting local copies.
 - Added [[file:docs/medical-device-internet-info-filing.org][the medical-device internet information filing guide]], covering Shanghai's filing path, materials, post-filing display, and official sources.
 - Configured =make dev= to serve Astro on =0.0.0.0:40001= with a strict port check.
 - Reworked the shared stylesheet so mobile layouts are the base and larger layouts use minimum-width breakpoints.

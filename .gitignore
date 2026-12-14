@@ -4,3 +4,7 @@
 /dist/
 /bin
 /tools/certbot-cdn-sync/target/
+/resources/
+/.audit-evidence/
+*.pdf
+*.DS_Store
