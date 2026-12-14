@@ -34,6 +34,11 @@
 - Reframed the About page as a Chinese medical-imaging software company and removed international positioning language.
 - Moved newsroom entries into separate Markdown content files and wired Astro to render published entries by category, so editorial updates no longer require changing the page template.
 - Added a Pages CMS collection configuration for newsroom editors, with category, date, source, publication toggle, and optional article body fields.
+- Added [[file:docs/news-editor.org][a newsroom editor guide]] covering Pages CMS access, article fields, review, and manual OSS/CDN publication.
+- Updated the website contact channels to sales@subtlemedical.cn, hiring@subtlemedical.cn, and support@subtlemedical.cn.
+- Replaced About-page development-history placeholders with the Shanghai and Changsha company founding milestones and first-registration milestones for SupMR, SupPET, SupCT, SupIR, and SupECT Engine.
+- Removed all medical-device certificate numbers from customer-facing website copy while keeping product registration dates and descriptions.
+- Added [[file:docs/medical-device-internet-info-filing.org][the medical-device internet information filing guide]], covering Shanghai's filing path, materials, post-filing display, and official sources.
 - Configured =make dev= to serve Astro on =0.0.0.0:40001= with a strict port check.
 - Reworked the shared stylesheet so mobile layouts are the base and larger layouts use minimum-width breakpoints.
 - =make test= passes after the responsive stylesheet changes.

@@ -99,19 +99,19 @@ const productDetails: Record<string, ProductInfo> = {
   sumr: {
     label: "MR · SupMR™",
     title: "SupMR 磁共振成像增强软件",
-    description: "对符合 DICOM 3.0 标准的磁共振图像进行降噪处理，提高图像分辨率。注册证号：湘械注准 20222210325。",
+    description: "对符合 DICOM 3.0 标准的磁共振图像进行降噪处理，提高图像分辨率。",
     features: ["磁共振图像降噪", "提高图像分辨率", "供放射科和核医学科医师使用"],
   },
   supet: {
     label: "PET · SupPET™",
     title: "提升 PET 图像的可用性",
-    description: "对符合 DICOM 3.0 标准的 PET 图像进行降噪处理，改善图像质量。注册证号：湘械注准 20222210324。",
+    description: "对符合 DICOM 3.0 标准的 PET 图像进行降噪处理，改善图像质量。",
     features: ["PET 图像降噪", "改善图像质量", "供放射科和核医学科医师使用"],
   },
   supct: {
     label: "CT · SupCT™",
     title: "让更多 CT 薄层影像可用",
-    description: "处理符合 DICOM 3.0 标准的 CT 图像，提高图像分辨率并降低噪声。注册证号：湘械注准 20242210328。",
+    description: "处理符合 DICOM 3.0 标准的 CT 图像，提高图像分辨率并降低噪声。",
     features: ["CT 图像处理", "提高图像分辨率", "降低噪声"],
   },
 };

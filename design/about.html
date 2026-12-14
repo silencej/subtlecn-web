@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="theme-color" content="#030d13" /><link rel="icon" type="image/png" href="assets/favicon.png" /><title>关于我们 | 深知透医</title>  <style>
+<html lang="zh-CN"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="theme-color" content="#030d13" /><link rel="icon" type="image/png" href="assets/favicon.png" /><title>关于我们 | 深智透医</title>  <style>
 :root {
   color-scheme: dark;
   font-family: "Noto Sans SC Variable", Inter, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
@@ -113,6 +113,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .page-hero .lead { max-width: 850px; margin: 0; }
 .page-hero--split { display: grid; grid-template-columns: 1fr .85fr; align-items: center; gap: 56px; }
 .page-hero--split img { width: 100%; max-height: 380px; border: 1px solid var(--color-border); border-radius: var(--radius-card); object-fit: cover; }
+.scan-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; overflow: hidden; background: var(--color-border); }
+.scan-panel { position: relative; min-width: 0; aspect-ratio: 1; overflow: hidden; background: #030d13; }
+.scan-panel img { width: 100%; height: 100%; object-fit: contain; object-position: center; }
+.page-hero--split .scan-panel img { max-height: none; border: 0; border-radius: 0; }
+.scan-label { position: absolute; inset: auto auto 10px 10px; border: 1px solid rgb(255 255 255 / 18%); border-radius: 999px; padding: 4px 9px; background: rgb(3 13 19 / 82%); color: #f4f8f9; font-size: 11px; }
 .about-visual { margin: 0; }
 .about-visual figcaption { margin-top: 8px; color: var(--color-text-muted); font-size: 12px; text-align: right; }
 
@@ -270,12 +275,18 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 <body data-page="about"><div data-site-header></div><main>
   <section class="container page-hero page-hero--split">
     <div><span class="eyebrow">ABOUT SUBTLE MEDICAL</span><h1>关于我们</h1><p class="lead">立足中美的 AI 医学影像公司，以深度学习重构影像链路的每一个环节，让高质量影像诊疗服务更可及。</p></div>
-    <figure class="about-visual"><img src="assets/office-building.png" alt="办公楼氛围示意图，非实际办公地址" /><figcaption>办公场景示意</figcaption></figure>
+    <figure class="about-visual">
+      <div class="scan-comparison">
+        <div class="scan-panel"><img src="../public/assets/medical-demo/pet-before.webp" alt="PET 影像示例，处理前" width="980" height="1254" /><span class="scan-label">处理前</span></div>
+        <div class="scan-panel"><img src="../public/assets/medical-demo/pet-after.webp" alt="PET 影像示例，处理后" width="980" height="1254" /><span class="scan-label">处理后</span></div>
+      </div>
+      <figcaption>Subtle Medical PET 影像示例</figcaption>
+    </figure>
   </section>
   <section class="container section section--compact">
     <div class="section-heading"><div><span class="eyebrow">01 / COMPANY</span><h2>公司介绍</h2></div><p>Subtle Medical 致力于将 AI 深度融入医学影像采集与后处理流程。</p></div>
     <div class="card-grid card-grid--two">
-      <article class="content-card"><span class="card-icon"><i class="ph ph-brain" aria-hidden="true"></i></span><h3>技术与医学协作</h3><p>围绕 MRI 与 PET 场景，结合算法研发、医学影像经验与临床工作流需求。</p></article>
+      <article class="content-card"><span class="card-icon"><i class="ph ph-brain" aria-hidden="true"></i></span><h3>技术与医学协作</h3><p>围绕 MR、PET、CT、SPECT 与 IR 场景，结合算法研发、医学影像经验与临床工作流需求。</p></article>
       <article class="content-card"><span class="card-icon"><i class="ph ph-globe-hemisphere-west" aria-hidden="true"></i></span><h3>全球视野 · 本地服务</h3><p>全球业务与中国业务主体及职责，请以经核实的公司信息为准。</p></article>
     </div>
   </section>
@@ -313,8 +324,8 @@ if (header) {
   header.innerHTML = `
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href="index.html" aria-label="深知透医首页">
-          <img src="assets/brand-wordmark.png" alt="深知透医" width="255" height="70">
+        <a class="brand" href="index.html" aria-label="深智透医首页">
+          <img src="assets/brand-wordmark.png" alt="深智透医" width="255" height="70">
         </a>
         <button class="menu-toggle" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="primary-navigation">
           <i class="ph ph-list" aria-hidden="true"></i>
@@ -333,7 +344,7 @@ if (footer) {
     <footer class="site-footer">
       <div class="container footer-main">
         <div class="footer-brand">
-          <a class="brand" href="index.html" aria-label="深知透医首页"><img src="assets/brand-wordmark.png" alt="深知透医" width="255" height="70"></a>
+          <a class="brand" href="index.html" aria-label="深智透医首页"><img src="assets/brand-wordmark.png" alt="深智透医" width="255" height="70"></a>
           <p class="footer-english">The Leader in AI-Powered Image Acquisition.</p>
           <p>让更多患者获得更安全、更可及的影像检查。</p>
           <span class="eyebrow">A LEADER IN INNOVATION</span>
@@ -354,8 +365,8 @@ if (footer) {
         </div>
         <div class="footer-column footer-contact">
           <h2>联系渠道</h2>
-          <a href="mailto:sammy@subtlemedical.cn">商务：sammy@subtlemedical.cn</a>
-          <a href="mailto:zhaowen@subtlemedical.cn">招聘：zhaowen@subtlemedical.cn</a>
+          <a href="mailto:sales@subtlemedical.cn">商务：sales@subtlemedical.cn</a>
+          <a href="mailto:hiring@subtlemedical.cn">招聘：hiring@subtlemedical.cn</a>
           <span>办公地点：上海 · 长沙</span>
         </div>
       </div>

@@ -2,9 +2,9 @@
 import { getCollection, render } from "astro:content";
 import SiteLayout from "../layouts/SiteLayout.astro";
 
-const title = "新闻中心 | 深知透医";
+const title = "新闻中心 | 深智透医";
 const page = "news";
-const description = "深知透医公司动态、医学影像产业资讯与行业观察。";
+const description = "深智透医公司动态、医学影像产业资讯与行业观察。";
 const entries = (await getCollection("news", ({ data }) => data.published))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const stories = await Promise.all(entries.map(async (entry) => {
