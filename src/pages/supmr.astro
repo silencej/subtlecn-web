@@ -1,0 +1,14 @@
+---
+import ProductShowcase from "../components/ProductShowcase.astro";
+import { SupMRCases } from "../data/product-demo-cases";
+---
+
+<ProductShowcase
+  title="SupMR™ | 深知透医"
+  page="supmr"
+  product="SupMR"
+  modality="MR"
+  summary="SupMR 磁共振成像增强软件供放射科和核医学科医师使用，对符合 DICOM 3.0 标准的磁共振图像进行降噪处理，提高图像分辨率。"
+  detail="注册证号：湘械注准 20222210325。注册型号包括 SupMR Engine、SupMR Premier Engine、SupMR Plus Engine 与 SupMR Standard Engine。公开影像示例用于展示处理前后图像，不替代注册证载明的适用范围。"
+  cases={SupMRCases}
+/>

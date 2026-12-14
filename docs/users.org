@@ -1,0 +1,26 @@
+#+title: Subtle Medical Website User Guide
+
+* Refresh the Website in Chrome
+
+If the site looks out of date, first do a hard reload, which asks Chrome to reload the page without using its cached page files.
+
+- On Windows or Linux, press =Ctrl+Shift+R= or =Shift+F5=.
+- On macOS, press =Command+Shift+R=.
+- You can also open the site in an Incognito window to check whether the regular browser profile is affecting what you see.
+
+Google lists these shortcuts as reloading the current page while ignoring cached content.
+See [[https://support.google.com/chrome/answer/157179][Chrome keyboard shortcuts]].
+
+** Delete Chrome's Cached Files
+
+If a hard reload does not help, open Chrome's *Delete browsing data* dialog with =Ctrl+Shift+Delete= on Windows or Linux, or =Command+Shift+Delete= on macOS.
+
+Choose a time range, select *Cached images and files*, then select *Delete data*.
+Leave *Cookies and other site data* unchecked unless you also want to remove saved site sessions.
+
+You can also open the dialog from Chrome's menu by choosing *More* → *Delete browsing data*.
+See [[https://support.google.com/accounts/answer/32050?co=GENIE.Platform%3DDesktop][Google's instructions for clearing Chrome's cache and cookies]].
+
+Clearing Chrome's cache only affects data stored by that browser profile.
+It does not clear your DNS resolver, a network proxy's cache, or Alibaba Cloud CDN's cache.
+If the site still fails, try another network and check whether =www.subtlemedical.cn= resolves to the current server address.

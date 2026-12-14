@@ -1,9 +1,9 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
 
-const title = "深知透医 | AI 医学影像";
+const title = "深知透医 | 医学影像处理软件";
 const page = "home";
-const description = "深知透医以 AI 影像采集技术，帮助提升 MRI 与 PET 影像检查体验。";
+const description = "深知透医提供 MR、PET、CT、SPECT 与 X 射线图像处理软件，产品用途以医疗器械注册证为准。";
 ---
 
 <SiteLayout title={title} page={page} description={description}>
@@ -11,22 +11,25 @@ const description = "深知透医以 AI 影像采集技术，帮助提升 MRI �
     <section class="container home-hero">
             <div class="hero-copy">
               <span class="eyebrow">A LEADER IN INNOVATION</span>
-              <h1>用更短的时间<br />看见更多<span>。</span></h1>
-              <p class="lead">基于 MRI 与 PET 的可信任 AI 解决方案，在不改变临床流程的前提下，帮助影像检查更高效，并保留诊断所需的信息。</p>
+              <h1>改善影像质量<br />服务临床流程<span>。</span></h1>
+              <p class="lead">面向 MR、PET、CT、SPECT 与 X 射线影像场景，提供医学影像处理软件，产品用途以注册证载明内容为准。</p>
               <div class="hero-actions">
                 <a class="button" href="products.html">查看产品 <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
                 <a class="button button--outline" href="about.html">了解核心价值</a>
               </div>
               <dl class="hero-facts">
-                <div><dt>Modality</dt><dd>MRI · PET</dd></div>
-                <div><dt>Method</dt><dd>深度学习</dd></div>
+                <div><dt>Modality</dt><dd>MR · PET · CT · SPECT · IR</dd></div>
+                <div><dt>用途</dt><dd>图像降噪与处理</dd></div>
                 <div><dt>Workflow</dt><dd>面向临床流程</dd></div>
               </dl>
             </div>
             <div>
               <figure class="hero-visual">
-                <img src="assets/mri-comparison.png" alt="MRI 脊柱影像增强示意图，左右并列展示不同图像效果" />
-                <figcaption class="visual-caption"><span>AI IMAGE ACQUISITION · MRI</span><span>模拟影像 · 非临床图像</span></figcaption>
+                <div class="scan-comparison">
+                  <div class="scan-panel"><img src="assets/medical-demo/mr-before.webp" alt="颈椎矢状位 T2 MR 影像示例，处理前" width="666" height="662" /><span class="scan-label">处理前</span></div>
+                  <div class="scan-panel"><img src="assets/medical-demo/mr-after.webp" alt="颈椎矢状位 T2 MR 影像示例，处理后" width="666" height="662" /><span class="scan-label">处理后</span></div>
+                </div>
+                <figcaption class="visual-caption"><span>MR DICOM DEMO</span><span>影像示例 · 处理前后</span></figcaption>
               </figure>
               <div class="brand-signature">SUBTLE MEDICAL<small>A LEADER IN INNOVATION</small></div>
             </div>
@@ -34,7 +37,7 @@ const description = "深知透医以 AI 影像采集技术，帮助提升 MRI �
 
           <section class="proof-band" aria-label="核心领域">
             <div class="container proof-grid">
-              <div class="proof-item"><strong>MRI · PET</strong><span>覆盖医学影像采集与处理场景</span></div>
+              <div class="proof-item"><strong>MR · PET · CT · SPECT · IR</strong><span>覆盖多种医学影像模态</span></div>
               <div class="proof-item"><strong>科研与技术</strong><span>查看论文、技术资料与研究证据</span></div>
               <div class="proof-item"><strong>临床工作流</strong><span>了解产品应用与商务合作方式</span></div>
             </div>
@@ -42,17 +45,21 @@ const description = "深知透医以 AI 影像采集技术，帮助提升 MRI �
 
           <section class="container section">
             <div class="section-heading">
-              <div><span class="eyebrow">PRODUCTS & TECHNOLOGY</span><h2>工程化的影像 AI<br />落在每一次检查里</h2></div>
-              <p>围绕 MRI 与 PET 检查流程，提供图像增强和采集优化方案。具体功能与适用范围以正式产品资料为准。</p>
+              <div><span class="eyebrow">PRODUCTS & TECHNOLOGY</span><h2>面向医学影像<br />提供注册产品</h2></div>
+              <p>围绕 MR、PET、CT、SPECT 与 IR 影像流程，关注图像质量与临床工作流。具体功能与适用范围以正式产品资料为准。</p>
             </div>
-            <div class="card-grid card-grid--two">
+            <div class="card-grid">
               <article class="content-card">
-                <span class="tag">MRI</span><h3>SupMR™</h3><p>面向 MRI 的图像增强与采集流程优化。</p>
-                <a class="card-link" href="product-detail.html?product=sumr">查看产品详情 <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+                <span class="tag">MR</span><h3>SupMR™</h3><p>对符合 DICOM 3.0 标准的磁共振图像进行降噪处理，提高图像分辨率。</p>
+                <a class="card-link" href="/supmr.html">查看 SupMR™ 产品页 <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
               </article>
               <article class="content-card">
-                <span class="tag">PET</span><h3>SupPET™</h3><p>面向 PET 图像处理场景的 AI 解决方案。</p>
-                <a class="card-link" href="product-detail.html?product=supet">查看产品详情 <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+                <span class="tag">PET</span><h3>SupPET™</h3><p>对符合 DICOM 3.0 标准的正电子发射断层扫描图像进行降噪处理，改善图像质量。</p>
+                <a class="card-link" href="/suppet.html">查看 SupPET™ 产品页 <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+              </article>
+              <article class="content-card">
+                <span class="tag">CT</span><h3>SupCT™</h3><p>处理符合 DICOM 3.0 标准的 CT 图像，提高图像分辨率并降低噪声。</p>
+                <a class="card-link" href="/supct.html">查看 SupCT™ 产品页 <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
               </article>
             </div>
           </section>
@@ -65,7 +72,7 @@ const description = "深知透医以 AI 影像采集技术，帮助提升 MRI �
               </div>
               <div class="card-grid card-grid--two">
                 <a class="content-card" href="research.html"><span class="card-icon"><i class="ph ph-flask" aria-hidden="true"></i></span><h3>研究证据</h3><p>查看已核验的论文、白皮书与技术资料。</p><span class="card-link">查看资料目录 <i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
-                <a class="content-card" href="news.html"><span class="card-icon"><i class="ph ph-newspaper" aria-hidden="true"></i></span><h3>新闻与观察</h3><p>了解公司动态、行业活动与影像 AI 相关观点。</p><span class="card-link">前往新闻中心 <i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
+                <a class="content-card" href="news.html"><span class="card-icon"><i class="ph ph-newspaper" aria-hidden="true"></i></span><h3>新闻与观察</h3><p>了解公司动态、医学影像产业信息与行业观察。</p><span class="card-link">前往新闻中心 <i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
               </div>
             </div>
           </section>

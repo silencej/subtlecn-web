@@ -1,0 +1,49 @@
+content:
+  - name: newsroom
+    label: 新闻与博客
+    type: collection
+    path: src/content/news
+    filename: "{year}-{month}-{day}-{title}.md"
+    view:
+      primary: title
+      fields: [title, category, date, published]
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: 标题
+        type: string
+        required: true
+      - name: date
+        label: 发布日期
+        type: date
+        required: true
+      - name: category
+        label: 栏目
+        type: select
+        required: true
+        options:
+          values:
+            - value: company
+              label: 公司新闻
+            - value: industry
+              label: 产业新闻
+            - value: blog
+              label: 博客
+      - name: summary
+        label: 摘要
+        type: text
+        required: true
+      - name: source
+        label: 来源说明
+        type: text
+        required: true
+      - name: published
+        label: 发布到网站
+        type: boolean
+        default: false
+      - name: body
+        label: 正文
+        type: rich-text

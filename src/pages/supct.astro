@@ -1,0 +1,14 @@
+---
+import ProductShowcase from "../components/ProductShowcase.astro";
+import { SupCTCases } from "../data/product-demo-cases";
+---
+
+<ProductShowcase
+  title="SupCT™ | 深知透医"
+  page="supct"
+  product="SupCT"
+  modality="CT"
+  summary="SupCT 医学影像处理软件通过处理符合 DICOM 3.0 标准的 CT 图像，提高图像分辨率并降低噪声。"
+  detail="注册证号：湘械注准 20242210328。供经培训合格的影像科医师使用，不能单独用作临床诊疗决策依据。公开示例未逐例注明扫描设备型号或辐射剂量。"
+  cases={SupCTCases}
+/>

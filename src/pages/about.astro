@@ -3,20 +3,26 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 
 const title = "关于我们 | 深知透医";
 const page = "about";
-const description = "立足中美的 AI 医学影像公司，以深度学习重构影像链路的每一个环节，让高质量影像诊疗服务更可及。";
+const description = "深智透医是一家中国医学影像软件企业，围绕医学影像软件开展研发与服务。";
 ---
 
 <SiteLayout title={title} page={page} description={description}>
   <main>
     <section class="container page-hero page-hero--split">
-        <div><span class="eyebrow">ABOUT SUBTLE MEDICAL</span><h1>关于我们</h1><p class="lead">立足中美的 AI 医学影像公司，以深度学习重构影像链路的每一个环节，让高质量影像诊疗服务更可及。</p></div>
-        <figure class="about-visual"><img src="assets/office-building.png" alt="办公楼氛围示意图，非实际办公地址" /><figcaption>办公场景示意</figcaption></figure>
+        <div><span class="eyebrow">关于深知透医</span><h1>关于我们</h1><p class="lead">深知透医是一家中国医学影像软件企业，围绕 MR、PET、CT、SPECT 与 X 射线影像开展软件产品研发与服务。</p></div>
+        <figure class="about-visual">
+          <div class="scan-comparison">
+            <div class="scan-panel"><img src="assets/medical-demo/pet-before.webp" alt="PET 影像示例，处理前" width="980" height="1254" /><span class="scan-label">处理前</span></div>
+            <div class="scan-panel"><img src="assets/medical-demo/pet-after.webp" alt="PET 影像示例，处理后" width="980" height="1254" /><span class="scan-label">处理后</span></div>
+          </div>
+          <figcaption>PET 影像处理示例</figcaption>
+        </figure>
       </section>
       <section class="container section section--compact">
-        <div class="section-heading"><div><span class="eyebrow">01 / COMPANY</span><h2>公司介绍</h2></div><p>Subtle Medical 致力于将 AI 深度融入医学影像采集与后处理流程。</p></div>
+        <div class="section-heading"><div><span class="eyebrow">01 / COMPANY</span><h2>公司介绍</h2></div><p>深知透医的中国业务由上海与长沙的公司主体开展，专注医学影像软件产品研发与服务。</p></div>
         <div class="card-grid card-grid--two">
-          <article class="content-card"><span class="card-icon"><i class="ph ph-brain" aria-hidden="true"></i></span><h3>技术与医学协作</h3><p>围绕 MRI 与 PET 场景，结合算法研发、医学影像经验与临床工作流需求。</p></article>
-          <article class="content-card"><span class="card-icon"><i class="ph ph-globe-hemisphere-west" aria-hidden="true"></i></span><h3>全球视野 · 本地服务</h3><p>全球业务与中国业务主体及职责，请以经核实的公司信息为准。</p></article>
+          <article class="content-card"><span class="card-icon"><i class="ph ph-brain" aria-hidden="true"></i></span><h3>产品与医学协作</h3><p>围绕 MR、PET、CT、SPECT 与 X 射线影像场景开展产品研发，具体功能与使用范围以注册证及产品说明书为准。</p></article>
+          <article class="content-card"><span class="card-icon"><i class="ph ph-map-pin" aria-hidden="true"></i></span><h3>中国公司主体</h3><ul><li>深智透医疗科技发展（上海）有限责任公司</li><li>长沙微妙医疗科技有限公司</li></ul><p>产品注册人及适用范围以医疗器械注册证载明信息为准。</p></article>
         </div>
       </section>
       <section class="section section--compact" style="background:#06151c">

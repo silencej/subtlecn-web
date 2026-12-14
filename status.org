@@ -1,5 +1,5 @@
 #+title: Project Status
-#+date: [2026-12-01]
+#+date: [2026-12-14]
 
 * Current Goal
 
@@ -17,6 +17,23 @@
 - Rebuilt the site with the ICP and police filing details from =docs/information.org= and uploaded all 14 generated objects to OSS.
 - Updated =make deploy= to pass ossutil's =--force= flag so existing bucket objects are overwritten without interactive prompts.
 - Added a Rust =--refresh-cache= API mode, installed the updated binary on =stali1=, and wired =make deploy= to force-refresh the CDN cache after OSS upload.
+- Added a Chrome hard-reload and cache-clearing guide, with a note distinguishing browser cache from DNS, proxy, and CDN caches, in [[file:docs/users.org][the website user guide]].
+- Updated company-level website copy to show modality coverage across MR, PET, CT, SPECT, and IR; kept the SupMR and SupPET descriptions product-specific.
+- Replaced the home and About-page placeholder images with locally stored MR and PET scan-demo pairs from subtlemedical.com.
+- Added a filterable demo gallery with three locally stored before/after cases each for SupMR, SupPET, and SupCT, using official public examples and case-level scanner and acquisition details where available.
+- Added SupCT to the product cards and detail page; CT cases disclose that per-case scanner and dose information is not published in the source.
+- Confirmed the Astro production build succeeds with the demo gallery.
+- Added dedicated product pages for SupMR, SupPET, and SupCT, expanded the product demos to 45 MR, 10 PET, and 10 CT cases, added anatomy/scanner/goal filters, and enlarged the image comparisons with a full-screen viewer.
+- Downloaded local before/after image previews for all 65 demo cases; the public CT examples do not provide scanner models or per-case dose values.
+- Updated the contact page and footer to show both Chinese company entities and their Shanghai and Changsha offices.
+- Reworked the Chinese-facing homepage, About page, product listing, product details, and footer to avoid AI/deep-learning claims and use NMPA registration wording.
+- Added SupIR and SupECT Engine pages and listed all five registered product groups with certificate numbers and intended-use limitations from =resources/nmpa/=.
+- Replaced newsroom placeholders with sourced company news, imaging-industry items, and blog summaries; a secondary report attributes the May 2024 financing announcement to the SubtleMedical WeChat account.
+- Confirmed that the public WeChat archive was not directly accessible through search, so the current newsroom only includes content with verifiable source and date information.
+- Confirmed the updated Astro static site builds 14 pages successfully.
+- Reframed the About page as a Chinese medical-imaging software company and removed international positioning language.
+- Moved newsroom entries into separate Markdown content files and wired Astro to render published entries by category, so editorial updates no longer require changing the page template.
+- Added a Pages CMS collection configuration for newsroom editors, with category, date, source, publication toggle, and optional article body fields.
 - Configured =make dev= to serve Astro on =0.0.0.0:40001= with a strict port check.
 - Reworked the shared stylesheet so mobile layouts are the base and larger layouts use minimum-width breakpoints.
 - =make test= passes after the responsive stylesheet changes.
@@ -30,6 +47,8 @@
 * Next Steps
 
 - Finalize site content and the form destination.
+- Install the Pages CMS GitHub App for =silencej/subtlecn-web=, connect the newsroom collection, and invite the intended editors.
+- Keep the production publication step restricted to an operator running =make deploy= until an automated OSS/CDN deployment workflow is configured.
 - Create and configure the OSS bucket and custom domain.
 - Refresh the CDN cache for =https://subtlemedical.cn/= so the updated footer is served immediately; current edge responses still show the older cached HTML.
 - Confirm the CDN RAM credentials file on =stali1= is configured with root-only permissions and run the hook's =--dry-run= validation.

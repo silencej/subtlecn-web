@@ -1,0 +1,83 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import type { DemoCase } from "../data/product-demo-cases";
+
+interface Props {
+  title: string;
+  page: string;
+  product: "SupMR" | "SupPET" | "SupCT";
+  modality: string;
+  summary: string;
+  detail: string;
+  cases: DemoCase[];
+}
+
+const { title, page, product, modality, summary, detail, cases } = Astro.props;
+const anatomyOptions = [...new Map(cases.map((item) => [item.anatomyKey, item.anatomy])).entries()];
+const scannerOptions = [...new Map(cases.map((item) => [item.scannerKey, item.scanner])).entries()];
+const goalOptions = [...new Map(cases.map((item) => [item.goalKey, item.goal])).entries()];
+const pageDescription = `${product} ${modality} 影像示例与产品信息。`;
+---
+
+<SiteLayout title={title} page={page} description={pageDescription}>
+  <main>
+    <section class="container page-hero product-showcase-hero">
+      <span class="eyebrow">{modality} · PRODUCT DETAILS</span>
+      <h1>{product}™</h1>
+      <p class="lead">{summary}</p>
+      <div class="hero-actions">
+        <a class="button" href="/contact.html">咨询产品信息 <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+        <a class="button button--outline" href="/products.html">返回产品列表</a>
+      </div>
+    </section>
+
+    <section class="section section--compact product-showcase-details">
+      <div class="container showcase-details-inner">
+        <div><span class="eyebrow">ABOUT {product.toUpperCase()}</span><h2>{summary}</h2></div>
+        <p>{detail}</p>
+      </div>
+    </section>
+
+    <section class="demo-gallery-shell section section--compact" aria-labelledby="demo-gallery-title">
+      <div class="section-heading"><div><span class="eyebrow">IMAGE DEMOS · {product}</span><h2 id="demo-gallery-title">公开影像示例</h2></div><p>共 {cases.length} 组示例。可按部位、扫描设备或应用目标筛选；点击影像可放大对比。</p></div>
+      <div class="demo-filter-panel" aria-label="筛选影像示例">
+        <label>检查部位<select data-demo-filter="anatomy"><option value="all">全部部位</option>{anatomyOptions.map(([key, label]) => <option value={key}>{label}</option>)}</select></label>
+        <label>扫描设备<select data-demo-filter="scanner"><option value="all">全部设备</option>{scannerOptions.map(([key, label]) => <option value={key}>{label}</option>)}</select></label>
+        <label>应用目标<select data-demo-filter="goal"><option value="all">全部目标</option>{goalOptions.map(([key, label]) => <option value={key}>{label}</option>)}</select></label>
+        <button class="filter-reset" type="button" data-demo-filter-reset>重置筛选</button>
+      </div>
+      <p class="demo-filter-status" data-demo-filter-status aria-live="polite">显示 {cases.length} 组示例</p>
+      <div class="demo-case-grid demo-case-grid--large">
+        {cases.map((item) => (
+          <article class="demo-case-card demo-case-card--large" data-demo-case data-anatomy={item.anatomyKey} data-scanner={item.scannerKey} data-goal={item.goalKey}>
+            <button class="demo-case-preview" type="button" data-demo-open data-before={`${item.imagePrefix}-before.webp`} data-after={`${item.imagePrefix}-after.webp`} data-alt={`${product} ${item.anatomy} ${item.protocol}`} aria-label={`放大查看 ${item.anatomy} 影像处理前后对比`}>
+              <span class="demo-case-images">
+                <span class="demo-image-panel"><img src={`${item.imagePrefix}-before.webp`} alt={`${product} ${item.anatomy} ${item.protocol}，处理前`} loading="lazy" /><span>处理前</span></span>
+                <span class="demo-image-panel"><img src={`${item.imagePrefix}-after.webp`} alt={`${product} ${item.anatomy} ${item.protocol}，处理后`} loading="lazy" /><span>处理后</span></span>
+              </span>
+              <span class="demo-zoom-hint"><i class="ph ph-magnifying-glass-plus" aria-hidden="true"></i> 放大对比</span>
+            </button>
+            <div class="demo-case-body">
+              <div class="demo-case-heading"><span class="tag">{item.anatomy}</span><span class="demo-case-use">{item.goal}</span></div>
+              <h3>{item.protocol}</h3>
+              <dl class="demo-case-meta">
+                <div><dt>扫描设备</dt><dd>{item.scanner}</dd></div>
+                {item.product === "SupCT" ? <div><dt>重建层厚</dt><dd>{item.thickness}</dd></div> : <div><dt>采集时间</dt><dd>{item.baseline} → {item.enhanced}</dd></div>}
+              </dl>
+              {item.result && <p class="demo-case-result">{item.result}</p>}
+            </div>
+          </article>
+        ))}
+      </div>
+      {product === "SupCT" && <p class="demo-source-note">公开示例未逐例注明扫描设备型号或辐射剂量。产品资料描述薄层图像处理及潜在较低剂量工作流支持，但此处不对个别影像作剂量推断。</p>}
+    </section>
+
+    <dialog class="demo-lightbox" data-demo-lightbox aria-label="放大查看影像比较">
+      <div class="demo-lightbox-header"><span>{product} · 影像处理前后</span><button type="button" data-demo-close aria-label="关闭放大影像">关闭 <i class="ph ph-x" aria-hidden="true"></i></button></div>
+      <div class="demo-lightbox-pair">
+        <figure><img data-lightbox-before alt="" /><figcaption>处理前</figcaption></figure>
+        <figure><img data-lightbox-after alt="" /><figcaption>处理后</figcaption></figure>
+      </div>
+    </dialog>
+  </main>
+</SiteLayout>

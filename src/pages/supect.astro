@@ -1,0 +1,22 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+const title = "SupECT Engine | 深知透医";
+const page = "supect";
+const description = "SupECT Engine 医学影像处理软件注册信息与用途说明。";
+---
+<SiteLayout title={title} page={page} description={description}>
+  <main>
+    <section class="container page-hero">
+      <span class="eyebrow">SPECT · PET · PRODUCT DETAILS</span>
+      <h1>SupECT Engine 1.0.0</h1>
+      <p class="lead">支持 SPECT 和 PET 设备采集图像的阅片、传输、后处理及图像质量改善。</p>
+      <div class="hero-actions"><a class="button" href="/contact.html">咨询产品信息</a><a class="button button--outline" href="/products.html">返回产品列表</a></div>
+    </section>
+    <section class="container section section--compact">
+      <div class="product-detail-panel">
+        <div><span class="eyebrow">REGISTRATION</span><h2>注册信息</h2></div>
+        <div><ul class="product-feature-list"><li><i class="ph ph-check" aria-hidden="true"></i>注册证号：湘械注准 20252210517</li><li><i class="ph ph-check" aria-hidden="true"></i>注册人：长沙微妙医疗科技有限公司</li><li><i class="ph ph-check" aria-hidden="true"></i>供经培训合格的影像科医师使用</li><li><i class="ph ph-check" aria-hidden="true"></i>不进行自动分析或诊断</li></ul><p class="review-note">本产品不能单独用作临床诊疗决策依据。具体信息以注册证和产品说明书为准。</p></div>
+      </div>
+    </section>
+  </main>
+</SiteLayout>

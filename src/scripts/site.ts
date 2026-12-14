@@ -51,18 +51,68 @@ document.querySelectorAll<HTMLElement>("[data-filter-group]").forEach((group) =>
   });
 });
 
+const demoFilters = [...document.querySelectorAll<HTMLSelectElement>("[data-demo-filter]")];
+const demoCards = [...document.querySelectorAll<HTMLElement>("[data-demo-case]")];
+const demoFilterStatus = document.querySelector<HTMLElement>("[data-demo-filter-status]");
+
+const updateDemoCases = () => {
+  const visibleCases = demoCards.filter((card) => {
+    const matches = demoFilters.every((filter) => {
+      const value = filter.value;
+      const key = filter.dataset.demoFilter;
+      return value === "all" || card.dataset[key ?? ""] === value;
+    });
+    card.hidden = !matches;
+    return matches;
+  });
+  if (demoFilterStatus) demoFilterStatus.textContent = `显示 ${visibleCases.length} 组示例`;
+};
+
+demoFilters.forEach((filter) => filter.addEventListener("change", updateDemoCases));
+document.querySelector<HTMLButtonElement>("[data-demo-filter-reset]")?.addEventListener("click", () => {
+  demoFilters.forEach((filter) => { filter.value = "all"; });
+  updateDemoCases();
+});
+
+const demoLightbox = document.querySelector<HTMLDialogElement>("[data-demo-lightbox]");
+const lightboxBefore = demoLightbox?.querySelector<HTMLImageElement>("[data-lightbox-before]");
+const lightboxAfter = demoLightbox?.querySelector<HTMLImageElement>("[data-lightbox-after]");
+
+document.querySelectorAll<HTMLButtonElement>("[data-demo-open]").forEach((button) => {
+  button.addEventListener("click", () => {
+    if (!demoLightbox || !lightboxBefore || !lightboxAfter) return;
+    const label = button.dataset.alt ?? "医学影像";
+    lightboxBefore.src = button.dataset.before ?? "";
+    lightboxAfter.src = button.dataset.after ?? "";
+    lightboxBefore.alt = `${label}，处理前`;
+    lightboxAfter.alt = `${label}，处理后`;
+    demoLightbox.showModal();
+  });
+});
+
+demoLightbox?.querySelector<HTMLButtonElement>("[data-demo-close]")?.addEventListener("click", () => demoLightbox.close());
+demoLightbox?.addEventListener("click", (event) => {
+  if (event.target === demoLightbox) demoLightbox.close();
+});
+
 const productDetails: Record<string, ProductInfo> = {
   sumr: {
-    label: "MRI · SupMR™",
-    title: "让 MRI 采集流程更高效",
-    description: "SupMR™ 面向 MRI 图像采集流程，提供深度学习图像增强能力，帮助在临床流程中保留所需影像信息。具体适用范围以产品资料与批准信息为准。",
-    features: ["MRI 图像增强", "采集流程优化", "临床工作流适配"],
+    label: "MR · SupMR™",
+    title: "SupMR 磁共振成像增强软件",
+    description: "对符合 DICOM 3.0 标准的磁共振图像进行降噪处理，提高图像分辨率。注册证号：湘械注准 20222210325。",
+    features: ["磁共振图像降噪", "提高图像分辨率", "供放射科和核医学科医师使用"],
   },
   supet: {
     label: "PET · SupPET™",
     title: "提升 PET 图像的可用性",
-    description: "SupPET™ 面向 PET 图像处理场景，辅助提升图像质量。具体性能、适用范围与使用条件以经核验的产品资料为准。",
-    features: ["PET 图像优化", "低剂量场景支持", "临床工作流适配"],
+    description: "对符合 DICOM 3.0 标准的 PET 图像进行降噪处理，改善图像质量。注册证号：湘械注准 20222210324。",
+    features: ["PET 图像降噪", "改善图像质量", "供放射科和核医学科医师使用"],
+  },
+  supct: {
+    label: "CT · SupCT™",
+    title: "让更多 CT 薄层影像可用",
+    description: "处理符合 DICOM 3.0 标准的 CT 图像，提高图像分辨率并降低噪声。注册证号：湘械注准 20242210328。",
+    features: ["CT 图像处理", "提高图像分辨率", "降低噪声"],
   },
 };
 
