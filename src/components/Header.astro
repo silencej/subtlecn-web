@@ -1,15 +1,16 @@
 ---
 interface Props {
   activePage: string;
+  language?: "zh" | "en";
 }
 
-const { activePage } = Astro.props;
+const { activePage, language = "zh" } = Astro.props;
 const links = [
-  ["index.html", "首页", "home"],
-  ["about.html", "关于我们", "about"],
-  ["products.html", "产品介绍", "products"],
-  ["research.html", "科研与技术", "research"],
-  ["news.html", "新闻中心", "news"],
+  ["index.html", language === "en" ? "Home" : "首页", "home"],
+  ["about.html", language === "en" ? "About" : "关于我们", "about"],
+  ["products.html", language === "en" ? "Products" : "产品介绍", "products"],
+  ["research.html", language === "en" ? "Research" : "科研与技术", "research"],
+  ["news.html", language === "en" ? "News" : "新闻中心", "news"],
 ] as const;
 const current = activePage.startsWith("product") ? "products"
   : activePage.startsWith("research") ? "research"
@@ -19,17 +20,18 @@ const current = activePage.startsWith("product") ? "products"
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="/index.html" aria-label="深智透医首页">
-      <img src="/assets/brand-wordmark.png" alt="深智透医" width="255" height="70" />
+    <a class="brand" href={language === "en" ? "/en/index.html" : "/index.html"} aria-label={language === "en" ? "Subtle Medical China home" : "深智透医首页"}>
+      <img src="/assets/brand-wordmark.png" alt={language === "en" ? "Subtle Medical China" : "深智透医"} width="255" height="70" />
     </a>
-    <button class="menu-toggle" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="primary-navigation">
+    <button class="menu-toggle" type="button" aria-label={language === "en" ? "Open navigation" : "打开导航"} aria-expanded="false" aria-controls="primary-navigation">
       <i class="ph ph-list" aria-hidden="true"></i>
     </button>
-    <nav class="primary-nav" id="primary-navigation" aria-label="主导航">
+    <nav class="primary-nav" id="primary-navigation" aria-label={language === "en" ? "Main navigation" : "主导航"}>
       {links.map(([href, label, key]) => (
-        <a href={`/${href}`} aria-current={current === key ? "page" : undefined}>{label}</a>
+        <a href={language === "en" ? `/en/${href}` : `/${href}`} aria-current={current === key ? "page" : undefined}>{label}</a>
       ))}
-      <a class="nav-contact" href="/contact.html">联系我们 <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+      <a class="nav-contact" href={language === "en" ? "/en/contact.html" : "/contact.html"}>{language === "en" ? "Contact" : "联系我们"} <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+      <a class="language-switch" href={language === "en" ? `/${activePage === "home" ? "index" : activePage}.html` : `/en/${activePage === "home" ? "index" : activePage}.html`} lang={language === "en" ? "zh-CN" : "en"} aria-label={language === "en" ? "Switch to Chinese" : "Switch to English"}>{language === "en" ? "中文" : "EN"}</a>
     </nav>
   </div>
 </header>

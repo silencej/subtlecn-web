@@ -1,0 +1,10 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+const title = "Product details | Subtle Medical China";
+const page = "product-detail";
+const description = "Product information for medical imaging software from Subtle Medical China.";
+---
+<SiteLayout title={title} page={page} description={description} language="en"><main>
+  <section class="container page-hero"><span class="eyebrow" data-product-label>MR · SupMR™</span><h1 data-product-title>SupMR MRI image enhancement software</h1><p class="lead" data-product-description>Denoises MRI images that conform to DICOM 3.0 and improves image resolution.</p><div class="hero-actions"><a class="button" href="/en/contact.html">Contact us <i class="ph ph-arrow-right" aria-hidden="true"></i></a><a class="button button--outline" href="/en/products.html">All products</a></div></section>
+  <section class="container section section--compact"><div class="product-detail-panel"><div><span class="eyebrow">PRODUCT FEATURES</span><h2>Image processing for medical imaging workflows</h2></div><ul class="product-feature-list" data-product-features></ul></div></section>
+</main></SiteLayout>

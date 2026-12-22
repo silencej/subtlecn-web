@@ -6,7 +6,7 @@ content:
     filename: "{year}-{month}-{day}-{title}.md"
     view:
       primary: title
-      fields: [title, category, date, published]
+      fields: [title, title_en, category, date, published, published_en]
       sort: [date, title]
       default:
         sort: date
@@ -16,6 +16,9 @@ content:
         label: 标题
         type: string
         required: true
+      - name: title_en
+        label: 英文标题
+        type: string
       - name: date
         label: 发布日期
         type: date
@@ -36,14 +39,27 @@ content:
         label: 摘要
         type: text
         required: true
+      - name: summary_en
+        label: 英文摘要
+        type: text
       - name: source
         label: 来源说明
         type: text
         required: true
+      - name: source_en
+        label: 英文来源说明
+        type: text
       - name: published
         label: 发布到网站
+        type: boolean
+        default: false
+      - name: published_en
+        label: 发布英文版
         type: boolean
         default: false
       - name: body
         label: 正文
         type: rich-text
+      - name: body_en
+        label: 英文正文
+        type: text

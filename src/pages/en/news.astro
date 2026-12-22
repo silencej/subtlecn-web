@@ -1,0 +1,20 @@
+---
+import { getCollection } from "astro:content";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+
+const title = "Newsroom | Subtle Medical China";
+const page = "news";
+const description = "Company news, medical imaging industry updates, and blog articles.";
+const entries = (await getCollection("news", ({ data }) => data.published && data.published_en && Boolean(data.title_en && data.summary_en && data.source_en)))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const companyNews = entries.filter((entry) => entry.data.category === "company");
+const industryNews = entries.filter((entry) => entry.data.category === "industry");
+const blogPosts = entries.filter((entry) => entry.data.category === "blog");
+const dateLabel = (date: Date) => new Intl.DateTimeFormat("en", { dateStyle: "medium", timeZone: "UTC" }).format(date);
+---
+<SiteLayout title={title} page={page} description={description} language="en"><main>
+  <section class="container page-hero"><span class="eyebrow">NEWSROOM</span><h1>News and perspectives</h1><p class="lead">Company news, medical imaging industry updates, and observations from the field.</p><div class="hero-actions"><a class="button button--outline" href="#company-news">Company news</a><a class="button button--outline" href="#industry-news">Industry news</a><a class="button button--outline" href="#blog">Blog</a></div></section>
+  <section class="container section section--compact" id="company-news"><div class="section-heading"><div><span class="eyebrow">COMPANY NEWS</span><h2>Company news</h2></div><p>Public company updates and announcements.</p></div><div class="card-grid card-grid--two">{companyNews.map((entry) => <article class="content-card news-card"><div class="card-meta"><span>Company news</span><span>{dateLabel(entry.data.date)}</span></div><h3>{entry.data.title_en}</h3><p>{entry.data.summary_en}</p><p class="demo-source-note">{entry.data.source_en}</p>{entry.data.body_en && <details><summary>Read more</summary><p>{entry.data.body_en}</p></details>}</article>)}</div></section>
+  <section class="section section--compact" style="background:#06151c" id="industry-news"><div class="container"><div class="section-heading"><div><span class="eyebrow">INDUSTRY NEWS</span><h2>Industry news</h2></div><p>Medical imaging services, equipment collaboration, and industry events.</p></div><div class="card-grid card-grid--two">{industryNews.map((entry) => <article class="content-card news-card"><div class="card-meta"><span>Industry news</span><span>{dateLabel(entry.data.date)}</span></div><h3>{entry.data.title_en}</h3><p>{entry.data.summary_en}</p><p class="demo-source-note">{entry.data.source_en}</p>{entry.data.body_en && <details><summary>Read more</summary><p>{entry.data.body_en}</p></details>}</article>)}</div></div></section>
+  <section class="container section section--compact" id="blog"><div class="section-heading"><div><span class="eyebrow">BLOG</span><h2>Blog</h2></div><p>Perspectives on imaging workflows, examination capacity, and collaboration.</p></div><div class="card-grid card-grid--two">{blogPosts.map((entry) => <article class="content-card news-card"><div class="card-meta"><span>Blog</span><span>{dateLabel(entry.data.date)}</span></div><h3>{entry.data.title_en}</h3><p>{entry.data.summary_en}</p><p class="demo-source-note">{entry.data.source_en}</p>{entry.data.body_en && <details><summary>Read more</summary><p>{entry.data.body_en}</p></details>}</article>)}</div></section>
+</main></SiteLayout>

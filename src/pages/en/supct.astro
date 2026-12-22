@@ -1,0 +1,11 @@
+---
+import ProductShowcase from "../../components/ProductShowcase.astro";
+import { SupCTCases } from "../../data/product-demo-cases";
+---
+<ProductShowcase title="SupCT™ | Subtle Medical China" page="supct" product="SupCT" modality="CT" language="en"
+  summary="SupCT medical image processing software processes CT images that conform to DICOM 3.0 to improve image resolution and reduce noise."
+  benefitsTitle="Bring out more detail in CT images"
+  highlights={["Processes CT images that conform to DICOM 3.0.", "Reduces image noise and improves resolution.", "Supports image review by helping present structural detail more clearly."]}
+  benefit="Reduced noise and improved resolution can help present structural detail more clearly in existing CT images."
+  scopeNote="For trained imaging department physicians. It must not be used as the sole basis for clinical decisions. Functions and indications are subject to the approved product information and instructions for use in China."
+  cases={SupCTCases} />

@@ -1,0 +1,11 @@
+---
+import ProductShowcase from "../../components/ProductShowcase.astro";
+import { SupPETCases } from "../../data/product-demo-cases";
+---
+<ProductShowcase title="SupPET™ | Subtle Medical China" page="suppet" product="SupPET" modality="PET" language="en"
+  summary="SupPET PET image enhancement software is intended for radiology and nuclear medicine physicians. It denoises PET images that conform to DICOM 3.0 to improve image quality."
+  benefitsTitle="Image quality and examination experience"
+  highlights={["Denoises PET images that conform to DICOM 3.0.", "Improves image quality, including low-count imaging scenarios.", "Can support evaluation of shorter acquisition protocols."]}
+  benefit="Where an appropriate protocol is supported, shorter acquisition can reduce time on the scanner and create more flexibility in scheduling."
+  scopeNote="Acquisition time, image performance, and appropriate protocols vary by equipment and workflow. Refer to the approved product information and instructions for use in China. Public image examples illustrate image processing results."
+  cases={SupPETCases} />

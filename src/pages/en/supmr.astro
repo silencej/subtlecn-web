@@ -1,0 +1,11 @@
+---
+import ProductShowcase from "../../components/ProductShowcase.astro";
+import { SupMRCases } from "../../data/product-demo-cases";
+---
+<ProductShowcase title="SupMR™ | Subtle Medical China" page="supmr" product="SupMR" modality="MR" language="en"
+  summary="SupMR MRI image enhancement software is intended for radiology and nuclear medicine physicians. It denoises MRI images that conform to DICOM 3.0 and improves image resolution."
+  benefitsTitle="Improve clarity across MRI image types"
+  highlights={["Denoises MRI images that conform to DICOM 3.0.", "Improves image resolution and detail presentation.", "Supports image processing across multiple body regions."]}
+  benefit="Image clarity and detail improvements can support physicians as they review MRI images across different body regions."
+  scopeNote="Functions and indications are subject to the approved product information and instructions for use in China. Public image examples illustrate image processing results."
+  cases={SupMRCases} />

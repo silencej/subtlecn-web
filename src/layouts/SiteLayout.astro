@@ -7,25 +7,34 @@ interface Props {
   title: string;
   page: string;
   description: string;
+  language?: "zh" | "en";
 }
 
-const { title, page, description } = Astro.props;
+const { title, page, description, language = "zh" } = Astro.props;
+const canonicalPath = Astro.url.pathname === "/" ? "/index.html" : Astro.url.pathname;
+const chinesePath = language === "en" ? canonicalPath.replace(/^\/en(?=\/)/, "") : canonicalPath;
+const englishPath = language === "en" ? canonicalPath : `/en${canonicalPath}`;
+const siteOrigin = "https://subtlemedical.cn";
 ---
 
 <!doctype html>
-<html lang="zh-CN">
+<html lang={language === "en" ? "en" : "zh-CN"}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#030d13" />
     <meta name="description" content={description} />
+    <link rel="canonical" href={`${siteOrigin}${canonicalPath}`} />
+    <link rel="alternate" hreflang="zh-CN" href={`${siteOrigin}${chinesePath}`} />
+    <link rel="alternate" hreflang="en" href={`${siteOrigin}${englishPath}`} />
+    <link rel="alternate" hreflang="x-default" href={`${siteOrigin}${chinesePath}`} />
     <link rel="icon" type="image/png" href="/assets/favicon.png" />
     <title>{title}</title>
   </head>
   <body data-page={page}>
-    <Header activePage={page} />
+    <Header activePage={page} language={language} />
     <slot />
-    <Footer />
+    <Footer language={language} />
     <script>
       import "../scripts/site";
     </script>

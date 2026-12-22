@@ -13,24 +13,58 @@ interface Props {
   benefit: string;
   scopeNote: string;
   cases: DemoCase[];
+  language?: "zh" | "en";
 }
 
-const { title, page, product, modality, summary, benefitsTitle, highlights, benefit, scopeNote, cases } = Astro.props;
+const { title, page, product, modality, summary, benefitsTitle, highlights, benefit, scopeNote, cases, language = "zh" } = Astro.props;
+const isEnglish = language === "en";
 const anatomyOptions = [...new Map(cases.map((item) => [item.anatomyKey, item.anatomy])).entries()];
 const scannerOptions = [...new Map(cases.map((item) => [item.scannerKey, item.scanner])).entries()];
 const goalOptions = [...new Map(cases.map((item) => [item.goalKey, item.goal])).entries()];
 const pageDescription = `${product} ${modality} 影像示例与产品信息。`;
+const anatomyLabels: Record<string, string> = {
+  "乳腺": "Breast", "儿童头部": "Pediatric head", "儿童脑部": "Pediatric brain", "全身": "Whole body",
+  "前列腺": "Prostate", "女性骨盆": "Female pelvis", "心脏": "Heart", "肩关节造影": "Shoulder arthrogram",
+  "肩部": "Shoulder", "肺部": "Lungs", "胸椎": "Thoracic spine", "脑部": "Brain", "腕部": "Wrist",
+  "腰椎": "Lumbar spine", "腹部": "Abdomen", "膝部": "Knee", "足部": "Foot", "踝部": "Ankle",
+  "颈椎": "Cervical spine", "颈部软组织": "Neck soft tissue", "骨盆": "Pelvis", "髋部": "Hip",
+};
+const goalLabels: Record<string, string> = {
+  "加速采集": "Shorter acquisition", "低计数成像 · 缩短扫描": "Low-count imaging · shorter scans", "薄层影像降噪": "Thin-slice image denoising",
+};
+const scannerLabels: Record<string, string> = { "公开示例未注明": "Not specified in source" };
+const englishCase = (item: DemoCase) => ({
+  ...item,
+  anatomy: anatomyLabels[item.anatomy] ?? item.anatomy,
+  scanner: scannerLabels[item.scanner] ?? item.scanner,
+  goal: goalLabels[item.goal] ?? item.goal,
+  protocol: item.protocol
+    .replace("增强后 ", "Post-contrast ")
+    .replace("增强扫描", "Contrast-enhanced scan")
+    .replace("平扫", "Non-contrast scan")
+    .replace("延迟期", "Delayed phase")
+    .replace("软组织核", "Soft-tissue kernel")
+    .replace("锐利核", "Sharp kernel")
+    .replace(/(\d+(?:\.\d+)?) 分钟/g, "$1 min")
+    .replace(/(\d+(?:\.\d+)?) 秒/g, "$1 sec")
+    .replace("/床位", "/bed")
+    .replace("，", ", "),
+  baseline: item.baseline.replace(/(\d+(?:\.\d+)?) 分钟/g, "$1 min").replace(/(\d+(?:\.\d+)?) 秒/g, "$1 sec").replace("/床位", "/bed"),
+  enhanced: item.enhanced.replace(/(\d+(?:\.\d+)?) 分钟/g, "$1 min").replace(/(\d+(?:\.\d+)?) 秒/g, "$1 sec").replace("/床位", "/bed"),
+  result: item.result.replace(" 更快", " faster"),
+});
+const visibleCases = isEnglish ? cases.map(englishCase) : cases;
 ---
 
-<SiteLayout title={title} page={page} description={pageDescription}>
+<SiteLayout title={title} page={page} description={isEnglish ? `${product} ${modality} image examples and product information.` : pageDescription} language={language}>
   <main>
     <section class="container page-hero product-showcase-hero">
-      <span class="eyebrow">{modality} · PRODUCT DETAILS</span>
+      <span class="eyebrow">{modality} · {isEnglish ? "PRODUCT DETAILS" : "产品详情"}</span>
       <h1>{product}™</h1>
       <p class="lead">{summary}</p>
       <div class="hero-actions">
-        <a class="button" href="/contact.html">咨询产品信息 <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
-        <a class="button button--outline" href="/products.html">返回产品列表</a>
+        <a class="button" href={isEnglish ? "/en/contact.html" : "/contact.html"}>{isEnglish ? "Contact us" : "咨询产品信息"} <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+        <a class="button button--outline" href={isEnglish ? "/en/products.html" : "/products.html"}>{isEnglish ? "All products" : "返回产品列表"}</a>
       </div>
     </section>
 
@@ -46,44 +80,44 @@ const pageDescription = `${product} ${modality} 影像示例与产品信息。`;
     </section>
 
     <section class="demo-gallery-shell section section--compact" aria-labelledby="demo-gallery-title">
-      <div class="section-heading"><div><span class="eyebrow">IMAGE DEMOS · {product}</span><h2 id="demo-gallery-title">公开影像示例</h2></div><p>共 {cases.length} 组示例。可按部位、扫描设备或应用目标筛选；点击影像可放大对比。</p></div>
-      <div class="demo-filter-panel" aria-label="筛选影像示例">
-        <label>检查部位<select data-demo-filter="anatomy"><option value="all">全部部位</option>{anatomyOptions.map(([key, label]) => <option value={key}>{label}</option>)}</select></label>
-        <label>扫描设备<select data-demo-filter="scanner"><option value="all">全部设备</option>{scannerOptions.map(([key, label]) => <option value={key}>{label}</option>)}</select></label>
-        <label>应用目标<select data-demo-filter="goal"><option value="all">全部目标</option>{goalOptions.map(([key, label]) => <option value={key}>{label}</option>)}</select></label>
-        <button class="filter-reset" type="button" data-demo-filter-reset>重置筛选</button>
+      <div class="section-heading"><div><span class="eyebrow">IMAGE DEMOS · {product}</span><h2 id="demo-gallery-title">{isEnglish ? "Public image examples" : "公开影像示例"}</h2></div><p>{isEnglish ? `${cases.length} example pairs. Filter by body part, scanner, or use case. Select an image to compare at full size.` : `共 ${cases.length} 组示例。可按部位、扫描设备或应用目标筛选；点击影像可放大对比。`}</p></div>
+      <div class="demo-filter-panel" aria-label={isEnglish ? "Filter image examples" : "筛选影像示例"}>
+        <label>{isEnglish ? "Body part" : "检查部位"}<select data-demo-filter="anatomy"><option value="all">{isEnglish ? "All body parts" : "全部部位"}</option>{anatomyOptions.map(([key, label]) => <option value={key}>{isEnglish ? anatomyLabels[label] ?? label : label}</option>)}</select></label>
+        <label>{isEnglish ? "Scanner" : "扫描设备"}<select data-demo-filter="scanner"><option value="all">{isEnglish ? "All scanners" : "全部设备"}</option>{scannerOptions.map(([key, label]) => <option value={key}>{isEnglish ? scannerLabels[label] ?? label : label}</option>)}</select></label>
+        <label>{isEnglish ? "Use case" : "应用目标"}<select data-demo-filter="goal"><option value="all">{isEnglish ? "All use cases" : "全部目标"}</option>{goalOptions.map(([key, label]) => <option value={key}>{isEnglish ? goalLabels[label] ?? label : label}</option>)}</select></label>
+        <button class="filter-reset" type="button" data-demo-filter-reset>{isEnglish ? "Reset filters" : "重置筛选"}</button>
       </div>
-      <p class="demo-filter-status" data-demo-filter-status aria-live="polite">显示 {cases.length} 组示例</p>
+      <p class="demo-filter-status" data-demo-filter-status aria-live="polite">{isEnglish ? `Showing ${cases.length} example pairs` : `显示 ${cases.length} 组示例`}</p>
       <div class="demo-case-grid demo-case-grid--large">
-        {cases.map((item) => (
+        {visibleCases.map((item) => (
           <article class="demo-case-card demo-case-card--large" data-demo-case data-anatomy={item.anatomyKey} data-scanner={item.scannerKey} data-goal={item.goalKey}>
-            <button class="demo-case-preview" type="button" data-demo-open data-before={`${item.imagePrefix}-before.webp`} data-after={`${item.imagePrefix}-after.webp`} data-alt={`${product} ${item.anatomy} ${item.protocol}`} aria-label={`放大查看 ${item.anatomy} 影像处理前后对比`}>
+            <button class="demo-case-preview" type="button" data-demo-open data-before={`${item.imagePrefix}-before.webp`} data-after={`${item.imagePrefix}-after.webp`} data-alt={`${product} ${item.anatomy} ${item.protocol}`} aria-label={isEnglish ? `Compare ${item.anatomy} images before and after processing` : `放大查看 ${item.anatomy} 影像处理前后对比`}>
               <span class="demo-case-images">
-                <span class="demo-image-panel"><img src={`${item.imagePrefix}-before.webp`} alt={`${product} ${item.anatomy} ${item.protocol}，处理前`} loading="lazy" /><span>处理前</span></span>
-                <span class="demo-image-panel"><img src={`${item.imagePrefix}-after.webp`} alt={`${product} ${item.anatomy} ${item.protocol}，处理后`} loading="lazy" /><span>处理后</span></span>
+                <span class="demo-image-panel"><img src={`${item.imagePrefix}-before.webp`} alt={`${product} ${item.anatomy} ${item.protocol}, ${isEnglish ? "before processing" : "处理前"}`} loading="lazy" /><span>{isEnglish ? "Before" : "处理前"}</span></span>
+                <span class="demo-image-panel"><img src={`${item.imagePrefix}-after.webp`} alt={`${product} ${item.anatomy} ${item.protocol}, ${isEnglish ? "after processing" : "处理后"}`} loading="lazy" /><span>{isEnglish ? "After" : "处理后"}</span></span>
               </span>
-              <span class="demo-zoom-hint"><i class="ph ph-magnifying-glass-plus" aria-hidden="true"></i> 放大对比</span>
+              <span class="demo-zoom-hint"><i class="ph ph-magnifying-glass-plus" aria-hidden="true"></i> {isEnglish ? "View comparison" : "放大对比"}</span>
             </button>
             <div class="demo-case-body">
               <div class="demo-case-heading"><span class="tag">{item.anatomy}</span><span class="demo-case-use">{item.goal}</span></div>
               <h3>{item.protocol}</h3>
               <dl class="demo-case-meta">
-                <div><dt>扫描设备</dt><dd>{item.scanner}</dd></div>
-                {item.product === "SupCT" ? <div><dt>重建层厚</dt><dd>{item.thickness}</dd></div> : <div><dt>采集时间</dt><dd>{item.baseline} → {item.enhanced}</dd></div>}
+                <div><dt>{isEnglish ? "Scanner" : "扫描设备"}</dt><dd>{item.scanner}</dd></div>
+                {item.product === "SupCT" ? <div><dt>{isEnglish ? "Reconstruction thickness" : "重建层厚"}</dt><dd>{item.thickness}</dd></div> : <div><dt>{isEnglish ? "Acquisition time" : "采集时间"}</dt><dd>{item.baseline} → {item.enhanced}</dd></div>}
               </dl>
               {item.result && <p class="demo-case-result">{item.result}</p>}
             </div>
           </article>
         ))}
       </div>
-      {product === "SupCT" && <p class="demo-source-note">公开示例未逐例注明扫描设备型号或辐射剂量。产品资料描述薄层图像处理及潜在较低剂量工作流支持，但此处不对个别影像作剂量推断。</p>}
+      {product === "SupCT" && <p class="demo-source-note">{isEnglish ? "Scanner model and radiation dose are not specified for each public example. This gallery does not infer dose from individual images." : "公开示例未逐例注明扫描设备型号或辐射剂量。产品资料描述薄层图像处理及潜在较低剂量工作流支持，但此处不对个别影像作剂量推断。"}</p>}
     </section>
 
-    <dialog class="demo-lightbox" data-demo-lightbox aria-label="放大查看影像比较">
-      <div class="demo-lightbox-header"><span>{product} · 影像处理前后</span><button type="button" data-demo-close aria-label="关闭放大影像">关闭 <i class="ph ph-x" aria-hidden="true"></i></button></div>
+    <dialog class="demo-lightbox" data-demo-lightbox aria-label={isEnglish ? "Full-size image comparison" : "放大查看影像比较"}>
+      <div class="demo-lightbox-header"><span>{product} · {isEnglish ? "Image comparison" : "影像处理前后"}</span><button type="button" data-demo-close aria-label={isEnglish ? "Close image" : "关闭放大影像"}>{isEnglish ? "Close" : "关闭"} <i class="ph ph-x" aria-hidden="true"></i></button></div>
       <div class="demo-lightbox-pair">
-        <figure><img data-lightbox-before alt="" /><figcaption>处理前</figcaption></figure>
-        <figure><img data-lightbox-after alt="" /><figcaption>处理后</figcaption></figure>
+        <figure><img data-lightbox-before alt="" /><figcaption>{isEnglish ? "Before" : "处理前"}</figcaption></figure>
+        <figure><img data-lightbox-after alt="" /><figcaption>{isEnglish ? "After" : "处理后"}</figcaption></figure>
       </div>
     </dialog>
   </main>

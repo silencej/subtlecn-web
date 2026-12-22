@@ -1,0 +1,33 @@
+---
+import SiteLayout from "../../../layouts/SiteLayout.astro";
+const title = "Subtle Medical China | Medical Imaging Software";
+const page = "home";
+const description = "Medical imaging software for MR, PET, CT, SPECT, and X-ray workflows. Product use is limited to approved indications in China.";
+---
+<SiteLayout title={title} page={page} description={description} language="en">
+  <main>
+    <section class="container home-hero">
+      <div class="hero-copy">
+        <span class="eyebrow">MEDICAL IMAGING SOFTWARE</span>
+        <h1>Image quality<br />for clinical workflows<span>.</span></h1>
+        <p class="lead">We develop medical imaging software for MR, PET, CT, SPECT, and X-ray workflows. Product use follows the approved indications in China.</p>
+        <div class="hero-actions"><a class="button" href="/en/products.html">Explore products <i class="ph ph-arrow-right" aria-hidden="true"></i></a><a class="button button--outline" href="/en/about.html">About us</a></div>
+        <dl class="hero-facts"><div><dt>Modalities</dt><dd>MR · PET · CT · SPECT · X-ray</dd></div><div><dt>Focus</dt><dd>Image processing</dd></div><div><dt>Designed for</dt><dd>Clinical workflows</dd></div></dl>
+      </div>
+      <div>
+        <figure class="hero-visual"><div class="scan-comparison"><div class="scan-panel"><img src="/assets/medical-demo/mr-before.webp" alt="Cervical spine sagittal T2 MR example before processing" width="666" height="662" /><span class="scan-label">Before</span></div><div class="scan-panel"><img src="/assets/medical-demo/mr-after.webp" alt="Cervical spine sagittal T2 MR example after processing" width="666" height="662" /><span class="scan-label">After</span></div></div><figcaption class="visual-caption"><span>MR DICOM DEMO</span><span>Image example · before and after</span></figcaption></figure>
+        <div class="brand-signature">SUBTLE MEDICAL<small>MEDICAL IMAGING SOFTWARE</small></div>
+      </div>
+    </section>
+    <section class="proof-band" aria-label="Areas of focus"><div class="container proof-grid"><div class="proof-item"><strong>MR · PET · CT · SPECT · X-ray</strong><span>Multiple imaging modalities</span></div><div class="proof-item"><strong>Research and technology</strong><span>Browse papers and technical resources</span></div><div class="proof-item"><strong>Clinical workflows</strong><span>Product information and business enquiries</span></div></div></section>
+    <section class="container section"><div class="section-heading"><div><span class="eyebrow">PRODUCTS & TECHNOLOGY</span><h2>Registered medical<br />imaging software</h2></div><p>Our products address image processing needs across MR, PET, CT, SPECT, and X-ray workflows. Product functions and indications are defined by the approved product information.</p></div>
+      <div class="card-grid">
+        <article class="content-card"><span class="tag">MR</span><h3>SupMR™</h3><p>Denoises MRI images that conform to DICOM 3.0 and improves image resolution.</p><a class="card-link" href="/en/supmr.html">Explore SupMR <i class="ph ph-arrow-right" aria-hidden="true"></i></a></article>
+        <article class="content-card"><span class="tag">PET</span><h3>SupPET™</h3><p>Denoises PET images that conform to DICOM 3.0 to improve image quality.</p><a class="card-link" href="/en/suppet.html">Explore SupPET <i class="ph ph-arrow-right" aria-hidden="true"></i></a></article>
+        <article class="content-card"><span class="tag">CT</span><h3>SupCT™</h3><p>Processes CT images that conform to DICOM 3.0 to improve resolution and reduce noise.</p><a class="card-link" href="/en/supct.html">Explore SupCT <i class="ph ph-arrow-right" aria-hidden="true"></i></a></article>
+      </div>
+    </section>
+    <section class="section section--compact" style="background:#06151c"><div class="container"><div class="section-heading"><div><span class="eyebrow">EVIDENCE & INSIGHTS</span><h2>Research and industry practice</h2></div><a class="card-link" href="/en/research.html">Browse research and technology <i class="ph ph-arrow-right" aria-hidden="true"></i></a></div><div class="card-grid card-grid--two"><a class="content-card" href="/en/research.html"><span class="card-icon"><i class="ph ph-flask" aria-hidden="true"></i></span><h3>Research resources</h3><p>Browse verified papers, white papers, and technical materials.</p><span class="card-link">View resources <i class="ph ph-arrow-right" aria-hidden="true"></i></span></a><a class="content-card" href="/en/news.html"><span class="card-icon"><i class="ph ph-newspaper" aria-hidden="true"></i></span><h3>News and perspectives</h3><p>Company updates, medical imaging industry news, and observations.</p><span class="card-link">Visit the newsroom <i class="ph ph-arrow-right" aria-hidden="true"></i></span></a></div></div></section>
+    <section class="container section section--compact"><div class="section-heading"><div><span class="eyebrow">CONTACT</span><h2>Let’s improve imaging workflows together</h2></div><a class="button" href="/en/contact.html">Contact our team <i class="ph ph-arrow-right" aria-hidden="true"></i></a></div></section>
+  </main>
+</SiteLayout>

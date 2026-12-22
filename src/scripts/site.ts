@@ -6,6 +6,7 @@ interface ProductInfo {
 }
 
 const page = document.body.dataset.page ?? "home";
+const isEnglish = document.documentElement.lang === "en";
 
 const menuButton = document.querySelector<HTMLButtonElement>(".menu-toggle");
 const navigation = document.querySelector<HTMLElement>(".primary-nav");
@@ -13,7 +14,7 @@ const navigation = document.querySelector<HTMLElement>(".primary-nav");
 menuButton?.addEventListener("click", () => {
   const isOpen = menuButton.getAttribute("aria-expanded") === "true";
   menuButton.setAttribute("aria-expanded", String(!isOpen));
-  menuButton.setAttribute("aria-label", isOpen ? "打开导航" : "关闭导航");
+  menuButton.setAttribute("aria-label", isEnglish ? (isOpen ? "Open navigation" : "Close navigation") : (isOpen ? "打开导航" : "关闭导航"));
   menuButton.innerHTML = `<i class="ph ${isOpen ? "ph-list" : "ph-x"}" aria-hidden="true"></i>`;
   navigation?.classList.toggle("is-open", !isOpen);
   document.body.classList.toggle("menu-open", !isOpen);
@@ -65,7 +66,7 @@ const updateDemoCases = () => {
     card.hidden = !matches;
     return matches;
   });
-  if (demoFilterStatus) demoFilterStatus.textContent = `显示 ${visibleCases.length} 组示例`;
+  if (demoFilterStatus) demoFilterStatus.textContent = isEnglish ? `Showing ${visibleCases.length} example pairs` : `显示 ${visibleCases.length} 组示例`;
 };
 
 demoFilters.forEach((filter) => filter.addEventListener("change", updateDemoCases));
@@ -84,8 +85,8 @@ document.querySelectorAll<HTMLButtonElement>("[data-demo-open]").forEach((button
     const label = button.dataset.alt ?? "医学影像";
     lightboxBefore.src = button.dataset.before ?? "";
     lightboxAfter.src = button.dataset.after ?? "";
-    lightboxBefore.alt = `${label}，处理前`;
-    lightboxAfter.alt = `${label}，处理后`;
+    lightboxBefore.alt = isEnglish ? `${label}, before processing` : `${label}，处理前`;
+    lightboxAfter.alt = isEnglish ? `${label}, after processing` : `${label}，处理后`;
     demoLightbox.showModal();
   });
 });
@@ -118,7 +119,11 @@ const productDetails: Record<string, ProductInfo> = {
 
 if (page === "product-detail") {
   const productKey = new URLSearchParams(window.location.search).get("product") ?? "sumr";
-  const product = productDetails[productKey] ?? productDetails.sumr;
+  const product = isEnglish ? ({
+    sumr: { label: "MR · SupMR™", title: "SupMR MRI image enhancement software", description: "Denoises MRI images that conform to DICOM 3.0 and improves image resolution.", features: ["MRI image denoising", "Improved image resolution", "For radiology and nuclear medicine physicians"] },
+    supet: { label: "PET · SupPET™", title: "Improve PET image quality", description: "Denoises PET images that conform to DICOM 3.0 and improves image quality.", features: ["PET image denoising", "Improved image quality", "For radiology and nuclear medicine physicians"] },
+    supct: { label: "CT · SupCT™", title: "Make CT image detail clearer", description: "Processes CT images that conform to DICOM 3.0, improves resolution, and reduces noise.", features: ["CT image processing", "Improved image resolution", "Noise reduction"] },
+  } as Record<string, ProductInfo>)[productKey] ?? productDetails.sumr : productDetails[productKey] ?? productDetails.sumr;
   document.querySelector("[data-product-label]")?.replaceChildren(product.label);
   document.querySelector("[data-product-title]")?.replaceChildren(product.title);
   document.querySelector("[data-product-description]")?.replaceChildren(product.description);
@@ -132,7 +137,7 @@ const supportForm = document.querySelector<HTMLFormElement>("[data-support-form]
 supportForm?.addEventListener("submit", (event) => {
   event.preventDefault();
   const status = supportForm.querySelector<HTMLElement>("[data-form-status]");
-  if (status) status.textContent = "演示表单已填写，当前尚未连接真实发送服务。";
+  if (status) status.textContent = isEnglish ? "This demo form is not connected to a submission service." : "演示表单已填写，当前尚未连接真实发送服务。";
   supportForm.reset();
 });
 

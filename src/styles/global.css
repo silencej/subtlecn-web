@@ -64,6 +64,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .primary-nav.is-open { display: flex; flex-direction: column; }
 .primary-nav > a:not(.nav-contact) { border-bottom: 1px solid rgb(255 255 255 / 8%); padding: 14px 0; font-size: 16px; }
 .primary-nav .nav-contact { align-self: flex-start; margin-top: 16px; }
+.primary-nav > a.language-switch { align-self: flex-start; border: 1px solid var(--color-border-strong); border-radius: 999px; padding: 7px 14px; color: var(--color-accent-soft); }
 body.menu-open { overflow: hidden; }
 .primary-nav > a:not(.nav-contact) { color: #e6ebed; font-size: 16px; transition: color .18s ease; white-space: nowrap; }
 .primary-nav > a:hover, .primary-nav > a[aria-current="page"] { color: var(--color-accent); }
@@ -306,6 +307,7 @@ body.menu-open { overflow: hidden; }
   .primary-nav { position: static; display: flex; flex-direction: row; align-items: center; gap: clamp(14px, 2vw, 28px); overflow: visible; border: 0; padding: 0; background: transparent; box-shadow: none; }
   .primary-nav > a:not(.nav-contact) { border: 0; padding: 0; font-size: 14px; white-space: nowrap; }
   .primary-nav .nav-contact { align-self: auto; margin-top: 0; }
+  .primary-nav > a.language-switch { align-self: auto; padding: 6px 12px; }
   .nav-contact { min-height: 44px; padding-inline: 16px; font-size: 14px; }
   .article-layout { grid-template-columns: minmax(0, 780px) 220px; gap: 40px; padding-block: 50px 90px; }
   .article-layout aside { border-top: 0; padding-top: 0; }

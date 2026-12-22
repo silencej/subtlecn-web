@@ -1,42 +1,50 @@
+---
+interface Props { language?: "zh" | "en" }
+const { language = "zh" } = Astro.props;
+const isEnglish = language === "en";
+const homeHref = isEnglish ? "/en/index.html" : "/index.html";
+const productHref = (path: string) => isEnglish ? `/en/${path}` : `/${path}`;
+---
+
 <footer class="site-footer">
   <div class="container footer-main">
     <div class="footer-brand">
-      <a class="brand" href="/index.html" aria-label="深智透医首页"><img src="/assets/brand-wordmark.png" alt="深智透医" width="255" height="70" /></a>
+      <a class="brand" href={homeHref} aria-label={isEnglish ? "Subtle Medical China home" : "深智透医首页"}><img src="/assets/brand-wordmark.png" alt={isEnglish ? "Subtle Medical China" : "深智透医"} width="255" height="70" /></a>
       <p class="footer-english">Medical Imaging Software.</p>
-      <p>让更多患者获得更安全、更可及的影像检查。</p>
-      <span class="eyebrow">A LEADER IN INNOVATION</span>
+      <p>{isEnglish ? "Making imaging examinations safer and more accessible to more patients." : "让更多患者获得更安全、更可及的影像检查。"}</p>
+      <span class="eyebrow">{isEnglish ? "MEDICAL IMAGING SOFTWARE" : "医学影像软件"}</span>
     </div>
     <div class="footer-column">
-      <h2>产品技术</h2>
-      <a href="/supmr.html">SupMR™ · MRI 加速</a>
-      <a href="/suppet.html">SupPET™ · PET 图像优化</a>
-      <a href="/supct.html">SupCT™ · CT 影像处理</a>
-      <a href="/supir.html">SupIR · X 射线图像处理</a>
-      <a href="/supect.html">SupECT Engine · SPECT/PET 影像处理</a>
-      <a href="/products.html#applications">行业应用</a>
-      <a href="/research.html">科研证据</a>
+      <h2>{isEnglish ? "Products" : "产品技术"}</h2>
+      <a href={productHref("supmr.html")}>{isEnglish ? "SupMR™ · MRI image processing" : "SupMR™ · MR 影像处理"}</a>
+      <a href={productHref("suppet.html")}>{isEnglish ? "SupPET™ · PET image processing" : "SupPET™ · PET 影像处理"}</a>
+      <a href={productHref("supct.html")}>{isEnglish ? "SupCT™ · CT image processing" : "SupCT™ · CT 影像处理"}</a>
+      <a href={productHref("supir.html")}>{isEnglish ? "SupIR · X-ray image processing" : "SupIR · X 射线图像处理"}</a>
+      <a href={productHref("supect.html")}>{isEnglish ? "SupECT Engine · SPECT/PET image processing" : "SupECT Engine · SPECT/PET 影像处理"}</a>
+      <a href={isEnglish ? "/en/products.html#applications" : "/products.html#applications"}>{isEnglish ? "Applications" : "行业应用"}</a>
+      <a href={productHref("research.html")}>{isEnglish ? "Research" : "科研证据"}</a>
     </div>
     <div class="footer-column">
-      <h2>关于我们</h2>
-      <a href="/about.html#team">团队与能力</a>
-      <a href="/news.html?type=company">公司新闻</a>
-      <a href="/news.html?type=industry">产业新闻</a>
-      <a href="/contact.html">联系我们</a>
+      <h2>{isEnglish ? "Company" : "关于我们"}</h2>
+      <a href={isEnglish ? "/en/about.html#team" : "/about.html#team"}>{isEnglish ? "Team" : "团队与能力"}</a>
+      <a href={isEnglish ? "/en/news.html?type=company" : "/news.html?type=company"}>{isEnglish ? "Company news" : "公司新闻"}</a>
+      <a href={isEnglish ? "/en/news.html?type=industry" : "/news.html?type=industry"}>{isEnglish ? "Industry news" : "产业新闻"}</a>
+      <a href={productHref("contact.html")}>{isEnglish ? "Contact" : "联系我们"}</a>
     </div>
     <div class="footer-column footer-contact">
-      <h2>联系渠道</h2>
-      <a href="mailto:sales@subtlemedical.cn">商务：sales@subtlemedical.cn</a>
-      <a href="mailto:hiring@subtlemedical.cn">招聘：hiring@subtlemedical.cn</a>
-      <span>办公地点：上海普陀 · 长沙雨花</span>
+      <h2>{isEnglish ? "Contact" : "联系渠道"}</h2>
+      <a href="mailto:sales@subtlemedical.cn">{isEnglish ? "Business: " : "商务："}sales@subtlemedical.cn</a>
+      <a href="mailto:hiring@subtlemedical.cn">{isEnglish ? "Careers: " : "招聘："}hiring@subtlemedical.cn</a>
+      <span>{isEnglish ? "Offices: Shanghai · Changsha" : "办公地点：上海普陀 · 长沙雨花"}</span>
     </div>
   </div>
   <div class="container footer-legal">
     <span>© 2025 Subtle Medical. All rights reserved.</span>
-    <div class="legal-links" aria-label="备案信息">
-      <span>上海：深智透医疗科技发展（上海）有限责任公司</span>
+    <div class="legal-links" aria-label={isEnglish ? "Legal information" : "备案信息"}>
+      <span>{isEnglish ? "Shanghai entity: " : "上海："}深智透医疗科技发展（上海）有限责任公司</span>
       <span>沪ICP备2021035447号-1 · 沪公网安备31010702007605号</span>
-      <span>长沙：长沙微妙医疗科技有限公司</span>
-      <span>医疗器械互联网信息服务备案：适用性及编号待核验</span>
+      <span>{isEnglish ? "Changsha entity: " : "长沙："}长沙微妙医疗科技有限公司</span>
+      <span>{isEnglish ? "Medical device internet information service filing: applicability and number pending verification" : "医疗器械互联网信息服务备案：适用性及编号待核验"}</span>
     </div>
   </div>
 </footer>
